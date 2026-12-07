@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+WHEEL position=(-1.2, 0.34000015, -2.9000015) contact=False skid=1 rpm=-0.000941985
+WHEEL position=(-1.2, 0.44185865, 2.8999977) contact=True skid=1 rpm=-0.28358525
+WHEEL position=(1.2000003, 0.4207971, -2.9000015) contact=True skid=1 rpm=-0.7797865
+WHEEL position=(1.2, 0.34949946, 2.9000015) contact=True skid=1 rpm=-0.79520535
+DRIVING_ROLLOVER up=0.76573557 position=(0.16244215, 0.8626239, -36.67905) velocity=(-1.5096632E-06, 1.5022908E-06, 3.140743E-07)
+STUCK_RECOVERED start=(6.162442, 0.1, -36.67905) end=(5.7238054, -0.016819656, -44.23377) up=0.9999707
+E07_STUCK_OK

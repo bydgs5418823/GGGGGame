@@ -1,0 +1,91 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+PASS initial chicken merged into cage mass exactly once
+PASS sphere collider diameter 0.65 m
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 3, RequestId = 1, InputTick = 1 }, Code = InvalidState, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 89, Revision = 0 }, ReasonKey =  }
+PASS in-cage chicken cannot be grabbed independently expected=InvalidState actual=InvalidState
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 2, InputTick = 2 }, Code = Accepted, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 89, Revision = 1 }, ReasonKey =  }
+EVENT kind=CargoGrabbed stamp=StateStamp { RoundEpoch = 1, StateTick = 89, Revision = 1 } entity=200
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 2, InputTick = 2 }, Code = Accepted, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 89, Revision = 1 }, ReasonKey =  }
+PASS first cage grip expected=Accepted actual=Accepted
+PASS snapshot callback retransmission reuses receipt without duplicate grip or event
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 2, InputTick = 2 }, Code = Accepted, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 89, Revision = 1 }, ReasonKey =  }
+PASS completed grip retransmission after disconnect returns original receipt expected=Accepted actual=Accepted
+EVENT kind=CargoGrabbed stamp=StateStamp { RoundEpoch = 1, StateTick = 89, Revision = 2 } entity=200
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 3, InputTick = 3 }, Code = Accepted, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 89, Revision = 2 }, ReasonKey =  }
+PASS second independent grip point expected=Accepted actual=Accepted
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 3, RequestId = 4, InputTick = 4 }, Code = GripFull, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 89, Revision = 2 }, ReasonKey =  }
+PASS third grip on same entity rejected expected=GripFull actual=GripFull
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 5, InputTick = 5 }, Code = OutOfReach, TargetId = 300, Stamp = StateStamp { RoundEpoch = 1, StateTick = 89, Revision = 2 }, ReasonKey =  }
+PASS target reach is checked before hand occupancy expected=OutOfReach actual=OutOfReach
+OPPOSED force=(0.00022395875, 0.00018356371, -0.003036499) torque=(1.9804138E-05, 35.999954, 7.489005E-05)
+PASS opposed grab points cancel translation and produce real torque
+GRIP before=(-2.0000017, 0.34999996, -1.240231E-06) after=(-2.0000017, 0.37137792, 0.61732846) force=(-1.2169363E-10, 137.11278, -4.0214334) torque=(4.9273336E-14, -8.722335E-10, -4.66554E-10)
+PASS two-player summed forces move real cage
+EVENT kind=CargoReleased stamp=StateStamp { RoundEpoch = 1, StateTick = 181, Revision = 3 } entity=200
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 188, InputTick = 188 }, Code = Accepted, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 181, Revision = 3 }, ReasonKey =  }
+PASS first player releases expected=Accepted actual=Accepted
+PASS release preserves teammate grip
+EVENT kind=CargoGrabbed stamp=StateStamp { RoundEpoch = 1, StateTick = 181, Revision = 4 } entity=200
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 189, InputTick = 189 }, Code = Accepted, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 181, Revision = 4 }, ReasonKey =  }
+PASS released player can re-grab expected=Accepted actual=Accepted
+EVENT kind=CargoReleased stamp=StateStamp { RoundEpoch = 1, StateTick = 182, Revision = 5 } entity=200
+PASS disconnect removes only own grip
+EVENT kind=CargoReleased stamp=StateStamp { RoundEpoch = 1, StateTick = 183, Revision = 6 } entity=200
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 191, InputTick = 191 }, Code = Accepted, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 183, Revision = 6 }, ReasonKey =  }
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 192, InputTick = 192 }, Code = Accepted, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 213, Revision = 7 }, ReasonKey =  }
+PASS cage door physically opens expected=Accepted actual=Accepted
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 192, InputTick = 192 }, Code = Accepted, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 213, Revision = 7 }, ReasonKey =  }
+PASS door replay preserves confirmation
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 193, InputTick = 193 }, Code = StateChanged, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 213, Revision = 7 }, ReasonKey =  }
+PASS concurrent old door version rejected expected=StateChanged actual=StateChanged
+EVENT kind=CargoConditionChanged stamp=StateStamp { RoundEpoch = 1, StateTick = 228, Revision = 8 } entity=201
+PASS configured escape physically leaves cage
+PASS separate chicken preserves physical and order-definition mass
+EVENT kind=CargoGrabbed stamp=StateStamp { RoundEpoch = 1, StateTick = 228, Revision = 9 } entity=200
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 194, InputTick = 194 }, Code = Accepted, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 228, Revision = 9 }, ReasonKey =  }
+PASS cage holder one after escape expected=Accepted actual=Accepted
+EVENT kind=CargoGrabbed stamp=StateStamp { RoundEpoch = 1, StateTick = 228, Revision = 10 } entity=200
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 195, InputTick = 195 }, Code = Accepted, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 228, Revision = 10 }, ReasonKey =  }
+PASS cage holder two after escape expected=Accepted actual=Accepted
+EVENT kind=CargoGrabbed stamp=StateStamp { RoundEpoch = 1, StateTick = 228, Revision = 11 } entity=201
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 3, RequestId = 196, InputTick = 196 }, Code = Accepted, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 228, Revision = 11 }, ReasonKey =  }
+PASS third player can grab escaped chicken expected=Accepted actual=Accepted
+PASS participants aggregate by cargo and distinguish entity
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 197, InputTick = 197 }, Code = Accepted, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 228, Revision = 12 }, ReasonKey =  }
+PASS close cage door after escape expected=Accepted actual=Accepted
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 3, RequestId = 198, InputTick = 198 }, Code = InvalidState, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 228, Revision = 12 }, ReasonKey =  }
+PASS configured closed-door return rejected expected=InvalidState actual=InvalidState
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 199, InputTick = 199 }, Code = Accepted, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 228, Revision = 13 }, ReasonKey =  }
+PASS reopen cage door expected=Accepted actual=Accepted
+EVENT kind=CargoReleased stamp=StateStamp { RoundEpoch = 1, StateTick = 228, Revision = 14 } entity=201
+EVENT kind=CargoConditionChanged stamp=StateStamp { RoundEpoch = 1, StateTick = 228, Revision = 14 } entity=201
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 3, RequestId = 200, InputTick = 200 }, Code = Accepted, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 228, Revision = 14 }, ReasonKey =  }
+PASS return chicken to original cargo expected=Accepted actual=Accepted
+PASS return atomically clears chicken grips and preserves cage grips
+PASS return merges mass and retains cargo identity
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 3, RequestId = 200, InputTick = 200 }, Code = Accepted, TargetId = 200, Stamp = StateStamp { RoundEpoch = 1, StateTick = 228, Revision = 14 }, ReasonKey =  }
+PASS return replay and same-stamp release-condition events
+EVENT kind=CargoReleased stamp=StateStamp { RoundEpoch = 1, StateTick = 247, Revision = 15 } entity=200
+EVENT kind=CargoReleased stamp=StateStamp { RoundEpoch = 1, StateTick = 247, Revision = 15 } entity=200
+PASS expired continuous input releases grips
+EVENT kind=CargoGrabbed stamp=StateStamp { RoundEpoch = 1, StateTick = 253, Revision = 16 } entity=300
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 201, InputTick = 201 }, Code = Accepted, TargetId = 300, Stamp = StateStamp { RoundEpoch = 1, StateTick = 253, Revision = 16 }, ReasonKey =  }
+PASS tank grab before damage expected=Accepted actual=Accepted
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 202, InputTick = 202 }, Code = HandsBusy, TargetId = 400, Stamp = StateStamp { RoundEpoch = 1, StateTick = 253, Revision = 16 }, ReasonKey =  }
+PASS one player cannot grab a second entity expected=HandsBusy actual=HandsBusy
+EVENT kind=CargoReleased stamp=StateStamp { RoundEpoch = 1, StateTick = 253, Revision = 17 } entity=300
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 203, InputTick = 203 }, Code = Accepted, TargetId = 300, Stamp = StateStamp { RoundEpoch = 1, StateTick = 253, Revision = 17 }, ReasonKey =  }
+EVENT kind=CargoConditionChanged stamp=StateStamp { RoundEpoch = 1, StateTick = 307, Revision = 18 } entity=300
+TANK impact=0 state=FishTankCondition { State = Cracked } quality=1
+PASS separate physical impacts progress tank condition
+EVENT kind=CargoConditionChanged stamp=StateStamp { RoundEpoch = 1, StateTick = 427, Revision = 19 } entity=300
+TANK impact=1 state=FishTankCondition { State = Broken } quality=0
+PASS separate physical impacts progress tank condition
+PASS broken tank quality zero and destroyed
+PASS sphere translates and rolls under real impulse
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 0, PlayerId = 1, RequestId = 204, InputTick = 204 }, Code = InvalidRound, TargetId = 400, Stamp = StateStamp { RoundEpoch = 1, StateTick = 553, Revision = 19 }, ReasonKey =  }
+PASS old round rejected expected=InvalidRound actual=InvalidRound
+TRANSPORT load=34 system=1234 chassis=1200
+PASS stacked cage chicken and ball count once through actual support chain
+E02_OK config=e02-seed-v1 simulated_players=1,2,3

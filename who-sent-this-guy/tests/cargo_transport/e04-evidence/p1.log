@@ -1,0 +1,88 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+PASS 3 x 8.8 vehicle footprint
+PASS four real raycast wheels
+PASS 2.68 m cabin clearance
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 1, InputTick = 1 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 119, Revision = 1 }, ReasonKey = DoorChanged }
+PASS driver door opens with collider: expected=Accepted actual=Accepted
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 2, InputTick = 2 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 119, Revision = 2 }, ReasonKey = SeatEntered }
+PASS driver enters: expected=Accepted actual=Accepted
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 3, InputTick = 3 }, Code = SeatOccupied, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 119, Revision = 2 }, ReasonKey = SeatEntered }
+PASS seat contention: expected=SeatOccupied actual=SeatOccupied
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 4, InputTick = 4 }, Code = NotAuthorized, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 119, Revision = 2 }, ReasonKey = CruiseChanged }
+PASS non-driver cruise denied: expected=NotAuthorized actual=NotAuthorized
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 5, InputTick = 5 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 119, Revision = 3 }, ReasonKey = HornPlayed }
+PASS horn cooldown starts: expected=Accepted actual=Accepted
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 5, InputTick = 5 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 119, Revision = 3 }, ReasonKey = HornPlayed }
+PASS horn retransmission does not mutate state
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 6, InputTick = 6 }, Code = Cooldown, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 119, Revision = 3 }, ReasonKey = HornPlayed }
+PASS new horn request during cooldown rejected: expected=Cooldown actual=Cooldown
+DRIVE start=(3.729265E-07, 0.00043177605, 0.03588054) end=(6.184727E-05, 0.00044888258, -4.7580657) velocity=(-0.0022267073, -1.2516975E-06, -3.1423929)
+PASS wheel traction drives -Z
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 187, InputTick = 187 }, Code = VehicleMoving, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 299, Revision = 3 }, ReasonKey = SeatExited }
+PASS moving exit rejected: expected=VehicleMoving actual=VehicleMoving
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 188, InputTick = 188 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 299, Revision = 4 }, ReasonKey = CruiseChanged }
+PASS cruise activated: expected=Accepted actual=Accepted
+PASS W preserves cruise target while steering
+CRUISE target=3.1423907 actual=2.8775125
+PASS cruise actual speed remains within 0.5 m/s seed tolerance
+PASS brake cancels cruise in same input
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 371, InputTick = 371 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 479, Revision = 6 }, ReasonKey = CruiseChanged }
+PASS handbrake cancels cruise in same input
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 493, InputTick = 493 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 599, Revision = 8 }, ReasonKey = SeatExited }
+PASS capsule-clear grounded exit confirmed: expected=Accepted actual=Accepted
+PASS exit publishes confirmed world position
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 494, InputTick = 494 }, Code = InvalidState, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 599, Revision = 8 }, ReasonKey = DoorChanged }
+PASS latched door cannot open: expected=InvalidState actual=InvalidState
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 495, InputTick = 495 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 599, Revision = 9 }, ReasonKey = RearLatchChanged }
+PASS rear latch independent release: expected=Accepted actual=Accepted
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 496, InputTick = 496 }, Code = StateChanged, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 599, Revision = 9 }, ReasonKey = RearLatchChanged }
+PASS old latch version rejected: expected=StateChanged actual=StateChanged
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 497, InputTick = 497 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 599, Revision = 10 }, ReasonKey = DoorChanged }
+PASS rear left physically opens: expected=Accepted actual=Accepted
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 498, InputTick = 498 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 599, Revision = 11 }, ReasonKey = DoorChanged }
+PASS rear right physically opens: expected=Accepted actual=Accepted
+PASS ramp deploys after both rear doors open
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 499, InputTick = 499 }, Code = InvalidState, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 599, Revision = 11 }, ReasonKey = RearLatchChanged }
+PASS open door cannot latch: expected=InvalidState actual=InvalidState
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 500, InputTick = 500 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 599, Revision = 12 }, ReasonKey = DoorChanged }
+PASS rear left closes: expected=Accepted actual=Accepted
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 501, InputTick = 501 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 599, Revision = 13 }, ReasonKey = DoorChanged }
+PASS rear right closes: expected=Accepted actual=Accepted
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 502, InputTick = 502 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 599, Revision = 14 }, ReasonKey = RearLatchChanged }
+PASS closed rear doors latch: expected=Accepted actual=Accepted
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 503, InputTick = 503 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 599, Revision = 15 }, ReasonKey = DoorChanged }
+PASS partition door opens: expected=Accepted actual=Accepted
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 504, InputTick = 504 }, Code = Obstructed, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 601, Revision = 15 }, ReasonKey = DoorChanged }
+PASS blocked door sweep rejected: expected=Obstructed actual=Obstructed
+LOAD mass=150 occupants=0 COM=(0.088696666, 0.6833333, 0.111579835) roll=-0.11917079
+PASS physical cargo support counted once with right bias
+PASS left-biased load shifts center left
+LOAD left_COM=(-0.08850376, 0.68333334, 0.11200095) left_roll=0.110827126 right_roll=-0.11917079
+PASS physical roll differs with left and right load
+PASS high load raises diagnostic center
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 505, InputTick = 505 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 721, Revision = 16 }, ReasonKey = SeatEntered }
+PASS driver reseats: expected=Accepted actual=Accepted
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 507, InputTick = 507 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 721, Revision = 17 }, ReasonKey = CruiseChanged }
+PASS expired input cancels cruise and brakes
+COMMAND CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 509, InputTick = 509 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 741, Revision = 19 }, ReasonKey = CruiseChanged }
+PASS driver disconnect clears seat and cruise and brakes safely
+E01_OK config=e01-seed-v1 simulated_players=1,2
+P1_PASS yard tank=(1.3310891E-07, 0.3749991, 7.6000032) load=0kg
+P1_PASS request=CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 1, InputTick = 1 } result=Accepted entity=100
+P1_PASS request=CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 2, InputTick = 2 } result=Accepted entity=100
+P1_PASS request=CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 3, InputTick = 3 } result=Accepted entity=100
+P1_PASS request=CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 4, InputTick = 4 } result=Accepted entity=300
+P1_PASS request=CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 305, InputTick = 305 } result=Accepted entity=300
+P1_PASS tank loaded and released local=(-0.0049902224, 1.0619928, 2.5689158) quality=1 load=12kg
+P1_PASS fire=CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 306, InputTick = 306 } gel=10000 links=1 stock=1,2
+P1_PASS winner=CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 307, InputTick = 307 } gun=22 reserved=1 loser=CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 308, InputTick = 308 } gun=11 result=GelBusy
+P1_PASS gel=10000 recovered once stock=1,3 reserved=0 links=0 blocks=0
+P1_PASS retransmission reused receipt at stamp=StateStamp { RoundEpoch = 1, StateTick = 509, Revision = 3 }
+P1_PASS request=CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 309, InputTick = 309 } result=Accepted entity=100
+P1_PASS request=CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 310, InputTick = 310 } result=Accepted entity=100
+P1_PASS request=CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 311, InputTick = 311 } result=Accepted entity=100
+P1_PASS request=CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 312, InputTick = 312 } result=Accepted entity=100
+P1_PASS request=CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 313, InputTick = 313 } result=Accepted entity=100
+P1_PASS forward truck=4.741m tank=4.734m load=12kg
+E09_P1_OK config=p1-transport-v1 players=1,2 truck=100 cargo=300 guns=11,22

@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+PASS rider started
+RIDER attempted=True opened=True state=IncidentSnapshot { IncidentId = 1, DefinitionId = cow_rider, Stamp = StateStamp { RoundEpoch = 1, StateTick = 959, Revision = 4 }, Stage = Resolved, StageStartedTick = 959, StageDurationSeconds = 0, InfluenceBounds = (-14.99721, -15.00088, -14.913106), (30, 30, 30), AffectedEntityIds = System.UInt64[], ResolvedReason = CargoTaken, State = CowRiderState { RiderEntityId = 900, VehicleId = 100, RearDoorId = rear_left, AttemptStage = Departed, Progress01 = 1, TargetCargoId = 400 } } ball=(0.57847685, 1.3432015, 7.1565466)
+PASS rider physically approaches latch
+PASS rider opens latch and doors after delay
+PASS rider actually drags loose cargo out and confirms theft
+RIDER_TEST_OK

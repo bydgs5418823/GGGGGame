@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+PASS prepared real gel and stock
+PASS start saves preparation
+PASS reset accepted
+PASS cargo transform restored
+PASS gel block links and inventory restored
+PASS player snapshot restored through host callback
+PASS old round rejected
+E07_CHECKPOINT_OK

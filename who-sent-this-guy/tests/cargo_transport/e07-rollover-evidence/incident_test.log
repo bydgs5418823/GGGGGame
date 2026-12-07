@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+PASS UFO warning starts
+PASS UFO enters active stage
+PASS UFO raises vehicle without altering mass y=0.03401929
+PASS UFO ends and removes cow
+PASS tornado warning starts
+PASS wind moves vehicle x=0.063530765
+PASS cancel clears event
+PASS event lifecycle emitted
+PASS rider starts
+PASS rider snapshot available
+E06_PHYSICS_OK
