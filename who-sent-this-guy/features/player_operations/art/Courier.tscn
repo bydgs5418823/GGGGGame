@@ -1,0 +1,214 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://features/player_operations/art/CourierKit.glb" id="kit"]
+
+[ext_resource type="PackedScene" path="res://features/player_operations/art/WorkBoot.glb" id="boot"]
+[ext_resource type="Script" path="res://features/player_operations/CourierPose.cs" id="pose"]
+
+[sub_resource type="StandardMaterial3D" id="Glove"]
+albedo_color = Color(0.15, 0.22, 0.23, 1)
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="Thumb"]
+radius = 0.038
+height = 0.084
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="Cuff"]
+top_radius = 0.085
+bottom_radius = 0.082
+height = 0.029
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="Face"]
+albedo_color = Color(0.81, 0.60, 0.47, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="Boot"]
+albedo_color = Color(0.1373, 0.1961, 0.2275, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="Jacket"]
+albedo_color = Color(0.1294, 0.5059, 0.4784, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="Jean"]
+albedo_color = Color(0.1882, 0.2784, 0.3294, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="Patch"]
+albedo_color = Color(0.9569, 0.7059, 0.3059, 1)
+roughness = 0.78
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_weti2"]
+resource_local_to_scene = true
+radius = 0.16
+height = 0.36
+radial_segments = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_g1vsq"]
+radius = 0.4
+height = 0.8
+radial_segments = 36
+rings = 18
+
+[sub_resource type="SphereMesh" id="SphereMesh_rumuw"]
+radius = 0.028
+height = 0.056
+radial_segments = 20
+rings = 12
+
+[sub_resource type="SphereMesh" id="SphereMesh_3g7d1"]
+radius = 0.028
+height = 0.056
+radial_segments = 20
+rings = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh_q6r7v"]
+size = Vector3(0.085, 0.025, 0.02)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_k663l"]
+resource_local_to_scene = true
+radius = 0.09
+height = 0.24
+radial_segments = 16
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_eycv1"]
+radius = 0.09
+height = 0.18
+radial_segments = 16
+rings = 6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bqpfk"]
+resource_local_to_scene = true
+radius = 0.07
+height = 0.18
+radial_segments = 16
+rings = 6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ft4a0"]
+resource_local_to_scene = true
+radius = 0.09
+height = 0.24
+radial_segments = 16
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_khvy5"]
+radius = 0.09
+height = 0.18
+radial_segments = 16
+rings = 6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_wlym4"]
+resource_local_to_scene = true
+radius = 0.07
+height = 0.18
+radial_segments = 16
+rings = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_brsl7"]
+size = Vector3(0.039, 0.047, 0.014)
+
+[node name="Courier" type="Node3D"]
+script = ExtResource("pose")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+material_override = SubResource("Jacket")
+mesh = SubResource("CapsuleMesh_weti2")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.946, 0, 0, 0, 1, 0, 0.81, 0)
+material_override = SubResource("Face")
+mesh = SubResource("SphereMesh_g1vsq")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.055, -0.365)
+material_override = SubResource("Boot")
+mesh = SubResource("SphereMesh_rumuw")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.055, -0.365)
+material_override = SubResource("Boot")
+mesh = SubResource("SphereMesh_3g7d1")
+
+[node name="Mouth" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09, -0.385)
+material_override = SubResource("Boot")
+mesh = SubResource("BoxMesh_q6r7v")
+
+[node name="ShoulderLeft" type="Node3D" parent="."]
+position = Vector3(-0.36, 0.37, 0)
+
+[node name="ArmLeft" type="MeshInstance3D" parent="ShoulderLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, -0.08, 0)
+material_override = SubResource("Jacket")
+mesh = SubResource("CapsuleMesh_k663l")
+
+[node name="HandLeft" type="MeshInstance3D" parent="ShoulderLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, -0.20, 0)
+material_override = SubResource("Glove")
+mesh = SubResource("SphereMesh_eycv1")
+
+[node name="Thumb" type="MeshInstance3D" parent="ShoulderLeft/HandLeft"]
+position = Vector3(0.057, -0.003, -0.039)
+mesh = SubResource("Thumb")
+material_override = SubResource("Glove")
+
+[node name="Cuff" type="MeshInstance3D" parent="ShoulderLeft"]
+position = Vector3(-0.03, -0.15, 0)
+mesh = SubResource("Cuff")
+material_override = SubResource("Patch")
+
+[node name="LegLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.14, 0)
+material_override = SubResource("Jean")
+mesh = SubResource("CapsuleMesh_bqpfk")
+
+[node name="FootLeft" parent="LegLeft" instance=ExtResource("boot")]
+position = Vector3(0, -0.08, -0.06)
+
+[node name="ShoulderRight" type="Node3D" parent="."]
+position = Vector3(0.36, 0.37, 0)
+
+[node name="ArmRight" type="MeshInstance3D" parent="ShoulderRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, -0.08, 0)
+material_override = SubResource("Jacket")
+mesh = SubResource("CapsuleMesh_ft4a0")
+
+[node name="HandRight" type="MeshInstance3D" parent="ShoulderRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, -0.20, 0)
+material_override = SubResource("Glove")
+mesh = SubResource("SphereMesh_khvy5")
+
+[node name="Thumb" type="MeshInstance3D" parent="ShoulderRight/HandRight"]
+position = Vector3(-0.057, -0.003, -0.039)
+mesh = SubResource("Thumb")
+material_override = SubResource("Glove")
+
+[node name="Cuff" type="MeshInstance3D" parent="ShoulderRight"]
+position = Vector3(0.03, -0.15, 0)
+mesh = SubResource("Cuff")
+material_override = SubResource("Patch")
+
+[node name="LegRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.14, 0)
+material_override = SubResource("Jean")
+mesh = SubResource("CapsuleMesh_wlym4")
+
+[node name="FootRight" parent="LegRight" instance=ExtResource("boot")]
+position = Vector3(0, -0.08, -0.06)
+
+[node name="FrontMarker" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.16)
+material_override = SubResource("Patch")
+mesh = SubResource("BoxMesh_brsl7")
+
+[node name="Uniform" parent="." instance=ExtResource("kit")]
+
+[node name="ToolSocket" type="Marker3D" parent="ShoulderRight/HandRight"]
+position = Vector3(-0.006, -0.064, -0.065)
+rotation = Vector3(-1.16, 0, 0)
+visible = false

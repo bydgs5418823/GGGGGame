@@ -1,0 +1,14 @@
+Godot 4.7.2 .NET / OpenGL compatibility / 1040 x 650
+Identical horizontal camera sweep, 25 warm-up frames, 90 samples. Times measured between Godot process frames.
+
+Standard
+adapter=llvmpipe (LLVM 19.1.7, 256 bits) type=0 scale=1.0 window=(1040, 650)
+frame median 168.8 ms, p95 197.1 ms
+Performance
+adapter=llvmpipe (LLVM 19.1.7, 256 bits) type=0 scale=0.60000002384186 window=(1040, 650)
+frame median 49.0 ms, p95 65.3 ms
+
+Separate application launches, isolated user data directory:
+PASS slider input 1.25x and menu remains open
+PASS sensitivity and quality restored from previous process
+PASS default multiplier, low-cost rendering, resume
