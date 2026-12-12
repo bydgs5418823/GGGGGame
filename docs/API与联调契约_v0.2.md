@@ -48,7 +48,7 @@ RoomOptions 提供关卡配置，SessionOptions 提供房间或连接入口信�
 | CommandResolution | Key、Code、TargetId、Stamp、ReasonKey。Code 为稳定枚举，ReasonKey 供 D 映射文本 |
 | GameplayEvent | EventId、Stamp、Kind、SourceEntityId、ActorPlayerId、PositionM 及第 9 节专属载荷。跨端按 (RoundEpoch, EventId) 去重 |
 
-常用 ResultCode 包括 Accepted、InvalidRound、InvalidActor、NotAuthorized、TargetMissing、OutOfReach、Obstructed、HandsBusy、GripFull、SeatOccupied、VehicleMoving、NoSafeExit、StateChanged、InvalidState、InsufficientFunds、FuelTankFull、NoFuelToAdd、RouteUnavailable、OrderClosed、Cooldown、Cancelled。凝胶另有 GelGunEmpty、GelGunFull、GelBusy、GelAlreadyRecovered、GelLimitReached。D 使用相同代码驱动模拟和联调反馈。
+常用 ResultCode 包括 Accepted、InvalidRound、InvalidActor、NotAuthorized、TargetMissing、OutOfReach、Obstructed、HandsBusy、GripFull、SeatOccupied、VehicleMoving、NoSafeExit、StateChanged、InvalidState、InsufficientFunds、FuelTankFull、NoFuelToAdd、RouteUnavailable、OrderClosed、Cooldown、Cancelled。凝胶另有 GelGunEmpty、GelGunFull、GelBusy、GelAlreadyRecovered、GelLimitReached。保留该代码不代表可按世界胶块数量拒绝发射。D 使用相同代码驱动模拟和联调反馈。
 
 权威端先校验回合和已认证的发送者，再查 (RoundEpoch, PlayerId, RequestId) 幂等记录，随后校验资格和相关版本。相同请求重传取得原确认结果或等待同一处理中请求。离散操作只有首次提交改变状态和产生确认事件。旧回合拒绝，当前回合的快照按版本应用。连续输入按玩家和输入流保留最新样本，过期输入停止生效。静止收敛 0.05 m / 2° 和输入过期 0.3 s 为待验证种子。
 
@@ -81,11 +81,21 @@ GripParticipant 保留 PlayerId、CargoId、TargetEntityId、LocalPointM、Targe
 
 两名玩家抓持笼体占用默认实体的两个名额。第三人抓取离笼鸡时使用 `ChickenEntityId` 对应的名额，三者沿用同一 `CargoId`。
 
-E 按各玩家的局部抓点、目标与力上限计算权威 ForceContribution。同一物理步的同一玩家、实体和作用类型取最新输入，各参与者的力与力矩相加，步后清缓存。支持质量 35 kg/人、抱持 650 N、推拖 450 N 及强制松手阈值沿用为待标定参数。姿态变化检查完整碰撞体积。轻、重货携物跳跃按灰盒第 5.1 节和实际标定分组，释放时仅移除跳跃者本人的抓持，货物运动由剩余作用和碰撞决定。
+E 按各玩家的局部抓点、目标与力上限计算权威 ForceContribution。同一物理步的同一玩家、实体和作用类型取最新输入，各参与者的力与力矩相加，步后清缓存。重量不作为禁抓条件。辅助抱持质量 35 kg/人、抱持 650 N、推拖 450 N 及强制松手阈值沿用为待标定参数。姿态变化检查完整碰撞体积。轻、重货携物跳跃按灰盒第 5.1 节和实际标定分组，释放时仅移除跳跃者本人的抓持，货物运动由剩余作用和碰撞决定。
 
 ## 4. 车货物理、门闩与凝胶枪
 
 ### 4.1 车辆、门闩与货物状态
+
+**PR #6 接口差距（2026-12-13，待 B 审批，以下不新增签名）**
+
+| 现有入口 | 需解决的表达问题 |
+|---|---|
+| IVehicleService.RequestSetRearLatch、DoorSnapshot、RearLatchChanged | DoorLatchState 仅 Latched / Unlatched，布尔锁定请求不能表示损坏或持续修理。需评审损坏、修理开始/中断/完成、进度、权限、并发与重连反馈。不得用普通上锁模拟修复。 |
+| RequestSetDoor、VehicleSnapshot.Doors、DoorChanged | 未约定左右门与独立斜坡的标识、阻挡和版本反馈。先评估按独立 ID 复用，无法表达再提扩展。 |
+| IIncidentService.ReadIncidents、CowRiderState、CargoStolen、RequestGrab | 优先复用阶段、目标和货物状态，统一拾取、可截回与逃离的映射及同帧裁决，验证多人重连。仅在现有字段不足时提案。 |
+
+D/E 先约定兼容路径、旧客户端处理与复验样例，B 确认后由 E 统一接入。下表仍为 v0.6 现状。
 
 ~~~csharp
 // IVehicleService
@@ -125,7 +135,7 @@ E 管理单只鸡、笼体与笼门。`CargoId` 在订单中标识一件货物�
 
 初始鸡在笼中。实际逃出时确认 `InCage=false` 和鸡的姿态并递增 `ConditionRevision`，保留原订单状态。该货物未终结时，离笼表示可以找回。抓持和携带由实际 `TargetEntityId` 的参与关系与鸡的姿态表示。回笼以 `InCage` 恢复为 `true` 的确认变化表示。`Delivered` 和 `Lost` 仍按第 6 节由订单裁决。
 
-`RequestReturnChickenToCage` 按第 2 节校验 `CommandKey`，用 `expectedConditionRevision` 匹配当前 `ConditionRevision`。E 核对双方实体归属、货物可操作、鸡在笼外、请求者已确认抓持该鸡及回笼可达条件。成功时同次提交更新鸡的姿态、`InCage`、`ConditionRevision` 并解除该鸡的抓持，保留笼体的有效抓持。回笼是否须开门、具体抓回与回笼操作、逃出触发和行为参数待 B 确认。若确认需要开门，E 在提交时检查 `CageDoorOpen`。
+`RequestReturnChickenToCage` 按第 2 节校验 `CommandKey`，用 `expectedConditionRevision` 匹配当前 `ConditionRevision`。E 核对双方实体归属、货物可操作、鸡在笼外、请求者已确认抓持该鸡及回笼可达条件。成功时同次提交更新鸡的姿态、`InCage`、`ConditionRevision` 并解除该鸡的抓持，保留笼体的有效抓持。开笼后可能自主离笼，严重碰撞或翻车可能意外开笼并同步笼门版本。离笼后简单走停避人，用既有抓取抓回，抓住后停止自主逃跑。E 试调参数，回笼是否须开门及具体键位待 B 确认。若确认需要开门，E 在提交时检查 `CageDoorOpen`。
 
 `RequestSetCageDoor` 由 D 提交目标开合值 `open`，E 校验本回合玩家资格、`CargoId` 对应的笼体和笼门、可达与遮挡、货物可操作状态以及 `expectedCageDoorRevision`。确认开合发生变化时同次更新 `CageDoorOpen`、`CageDoorRevision` 和快照 `Stamp`。若版本匹配且开合已满足请求，确认 `Accepted` 并返回当前版本。同一版本的并发改变以首次实际提交为准，后续旧版本请求返回 `StateChanged`，同一 `CommandKey` 重传按第 2 节取得原结果。`IVehicleService` 的车门、门闩和车辆 `DoorSnapshot` 用于车辆。
 
@@ -133,7 +143,7 @@ E 管理单只鸡、笼体与笼门。`CargoId` 在订单中标识一件货物�
 
 订单清单中的鸡与笼体合计质量按该货物 `MassKg` 计一次。抓取与车载载荷按实际物理质量核算。鸡在笼中随笼承载，质量已并入笼体时计合并值一次。分体模拟时按实体的实际承载关系各计一次。离笼、被抓持或换手时按相同实体 ID 重新归属，车上直接承载与经玩家携带等路径只计该实体一次。
 
-E 校验司机唯一占座、退出的速度与安全站立落点、车门可达和真实门扇阻挡，门闩请求按门当前状态与 Revision 裁决。巡航保持当前目标前进速度，W 保持目标，A/D 转向，S 或手刹同次输入取消，司机失联清巡航并安全制动。车体诊断质量按实际承载的人货去重。实际刚体质量另记，凝胶计重方式待确认，UFO 受力变化保持定义质量一致。
+E 校验司机唯一占座、退出的速度与安全站立落点、车门可达和真实门扇阻挡，门闩请求按门当前状态与 Revision 裁决。外侧门与货舱隔断门均可进入驾驶室，座旁交互才入座，安全离座留在驾驶室内。S 先刹停，保持按住进入低速倒车。复用 DriveInput.ForwardAxis 表达持续输入。SpeedMps 用于行驶仪表，不计垂直坠落速度，油耗按发动机和驾驶状态判断。巡航保持当前目标前进速度，W 保持目标，A/D 转向，S 或手刹同次输入取消，司机失联清巡航并安全制动。车体诊断质量按实际承载的人货去重。实际刚体质量另记，凝胶计重方式待确认，UFO 受力变化保持定义质量一致。
 
 ### 4.2 凝胶请求、快照与反馈
 
@@ -158,13 +168,13 @@ event Action<GelStateSnapshot> GelStateChanged;
 | GelStateSnapshot | Stamp、Guns、Blocks、Connections、ActiveRecoveries。一次提交的库存、世界胶块与连接作为同一版本应用 |
 | GelCommandResult | Resolution、GelId?、Gun?、UnitsDelta。成功发射 −1、成功回收 +1、拒绝或取消 0。Gun 为请求者可见的确认库存快照 |
 
-D 读取瞄准、目标提示和当前操作上下文，提交发射或回收意图。E 校验枪归申请人、回合与 GunRevision，重新验证有效目标、视线、距离、库存、容量和连接预算。发射成功一次提交扣 1 单位、创建独立胶块与本次成立的连接。有效发射但未附着的胶块仍可回收。目标提示、射程与可以粘附的表面按灰盒第 6 节采用配置。
+D 读取瞄准、目标提示和当前操作上下文，提交发射或回收意图。E 校验枪归申请人、回合与 GunRevision，重新验证有效目标、视线、距离、库存、容量和连接预算。发射成功一次提交扣 1 单位、创建独立胶块与本次成立的连接。有效发射但未附着的胶块仍可回收。每人初始 2 发，容量暂定 2 发，不另设世界胶块硬上限。允许随时发射，含行驶中。仅黏附车体（含外壁）与货物，胶块可互连。区分发射拒绝与有效发射未附着，接触后按实际连接更新。
 
 回收在同一步锁定 TargetGelId 并为该枪预留一个位置，开始前要求 StoredUnits + ReservedRecoverUnits < CapacityUnits。任意有资格的玩家都可发起回收。成功时一次提交拆除该块相关连接、移除胶块、释放预留并向回收者的枪加 1 单位，其余有效连接继续生效。再次发射采用当前枪颜色。满枪返回 GelGunFull，目标正被另一请求处理返回 GelBusy，目标已确认回收返回 GelAlreadyRecovered。抢收只成功一次，原成功请求重传取得原确认结果。
 
 取消、断线和目标失效释放未提交的锁与容量预留，保留已确认库存和胶块状态。取消请求的 recoveryRequestId 指向同一玩家及回合内的原请求，通用确认使用 CommandResolved，原发射和回收各以一次 GelCommandResolved 确认终态。异步处理中只呈现等待或回收进度。D 按回合和确认版本用绝对库存刷新 HUD，旧回包可以结束对应的本地等待，但库存采用最新已确认值。效果、HUD 与 E 的连接和实体结果来自同一提交，预留量仅表示容量占用。
 
-凝胶约束按独立连接实现弹性、阻尼与回弹，正常驾驶和实际冲击可解释其运动和失效。胶块粘连后各自保留身份、体积与颜色。交付、破碎与越界处理释放失效连接，保留胶块的独立身份和可回收状态。临时方案为本人先松手再切枪，保留另一抓取者的作用。键位、持货与切枪规则、目标白名单、胶块质量、枪容量、射程、强度、连接上限、过载和回收表现依灰盒第 13 节登记状态。
+凝胶约束按独立连接实现弹性、阻尼与回弹，正常驾驶和实际冲击可解释其运动和失效。胶块粘连后各自保留身份、体积与颜色。交付、破碎与越界处理释放失效连接，保留胶块的独立身份和可回收状态。临时方案为本人先松手再切枪，保留另一抓取者的作用。键位、持货与切枪规则、胶块质量、枪容量、射程、强度、连接上限、过载和回收表现依灰盒第 13 节登记状态。
 
 ## 5. 本地镜头、实体手册与绑定
 
@@ -205,7 +215,7 @@ void RequestReset(CommandKey key);
 | RouteNode / RouteEdge | NodeId、Layer、Kind、PositionM、FuelStationId、DisclosedRisks / EdgeId、FromNodeId、ToNodeId、EstimatedTravelSeconds、EstimatedFuelLiters、RiskTags、RoadSectionId |
 | Settlement / CargoSettlementLine | SettlementId、OrderId、FinalElapsedSeconds、CargoLines、GrossFeeFen、OvertimePenaltyFen、PackagingFeeFen（确认的包装未归还费）、NetPayFen / CargoId、BaseFeeFen、FinalQuality01、Status、EarnedFeeFen |
 
-司机主动出库时 E 确认唯一订单 ID 并起钟。运输、选路、恢复、加油和卸货均计时，零秒后继续送达并记录迟到。E 按正确卸货区、无抓取、外部凝胶连接已解除及稳定判据确认交付，锁定品质，已交付实体按灰盒第 10.3 节退出动态碰撞。附着胶块仍能独立回收，枪库存按第 4.2 节变化。货物均进入终态后停表，服务节点或终点的主动结束按灰盒第 3.1 节确认未交损失。被盗可追回货物保存原 ID 和品质，越过下节点或明确放弃后确认丢失。交付、损失和结算按订单与实例唯一标识去重。
+司机主动出库时 E 确认唯一订单 ID 并起钟。运输、选路、恢复、加油和卸货均计时，零秒后继续送达并记录迟到。E 按正确卸货区、无抓取、外部凝胶连接已解除及稳定判据确认交付，锁定品质，已交付实体按灰盒第 10.3 节退出动态碰撞。附着胶块仍能独立回收，枪库存按第 4.2 节变化。货物均进入终态后停表，服务节点或终点的主动结束按灰盒第 3.1 节确认未交损失。物理掉落仍为 Pending。骑手拾取后为 StolenRecoverable，逃离前玩家抓回即解除携带并恢复 Pending，保留原 ID 与已有品质变化。只有成功携货逃离才因本事件确认 Lost 一次，跨节点不计失。主动放弃和破碎独立处理。交付、损失和结算按订单与实例唯一标识去重。
 
 单鸡货物在 `OrderSnapshot.CargoIds` 只占一项。E 分别用 `ChickenCondition.Pose` 和 `CargoSnapshot.Pose` 校验本单鸡与笼体的真实位置，按灰盒第 10.3 节及实际承载核对收货判据。配套笼体实际卸到室外收货区并合格才算归还。两者均合格时正常交付，包装费为 0。仅空笼合格时该件保持未交付。`RequestConfirmCargoLost` 继续传原 `CargoId`，E 按现有失物规则裁决 `Lost`。交付与正式丢失互斥，同一 `OrderId` 与 `CargoId` 只确认一次。逃出对品质和工资的影响仍待 B 确认。
 
@@ -256,9 +266,9 @@ IIncidentService 提供 IncidentSnapshot[] ReadIncidents()。快照提供 Incide
 |---|---|
 | ufo | 光束位置与强度、作用范围、受影响车辆。环境吸牛配合实际升力、轮载或抓地变化，人货按真实物理间接受影响，可减速、换路或驾车脱离 |
 | tornado | 风场范围、方向与强度。实际产生横向力或侧倾，玩家可主动驾驶避让、脱离或找遮蔽，退场清理该事件的外力 |
-| cow_rider | 盗贼、后门、接近/门闩/拖货阶段与进度、目标货物。实际可达后才尝试取得松散货，每次最多一件，关门、拉开距离与凝胶保护可作为应对，喇叭可干扰接近 |
+| cow_rider | 车外破闩，仅拾取真实落路货物，每名骑手一次至多一件，物理携带撤离。可空手离开，玩家可抢先捡回或在逃离前抓回。保留实际胶连，不凭有胶判免盗。喇叭可干扰接近 |
 
-门闩可复位，E 保留对货物的有效凝胶约束。离场或取消关闭该事件的受力、临时目标和循环反馈，保留已确认的门、货物状态与玩家凝胶连接。三个事件各有独立玩法测试入口。
+左右后门与斜坡独立交互，破闩不改变斜坡。损坏时门扇限摆，禁止普通关锁和直接复位。货舱内侧可行驶中持续修理（暂定 6 s），修好不自动关门。损坏与修理的接口尚待评审。离场或取消关闭该事件的受力、临时目标和循环反馈，保留已确认的门、货物状态与玩家凝胶连接。三个事件各有独立玩法测试入口。
 
 翻车通过驾驶、载荷、道路与物理状态产生，使用 VehicleSnapshot 和车辆恢复接口记录侧躺、四轮朝天及后续恢复。恢复校验合法位置，按实际承载和连接处理随车人货，保留订单、品质和已确认库存。翻车以独立驾驶测试入口覆盖，车辆恢复参数待验证。
 
@@ -325,3 +335,4 @@ D 的测试场以模拟服务独立启动，E 的测试场以本地权威和临�
 | v0.5 | 2026-11-21 | 同步凝胶、简化货物、门闩、加油、三个事件与翻车。明确 E 的正式联网及工程接入职责、D 的玩家侧接口、独立测试与首次回收联调 |
 | v0.6 | 2026-11-22 | 补齐笼门请求与版本，明确单鸡身份、抓取与回笼、载荷和订单一致性，落实音频使用的确认事件 |
 | v0.6（鸡笼交付修订） | 2026-11-22 | 按抓取实体计人数，增加单鸡交付选择、确认费用及留笼状态，区分换关清理与重试恢复 |
+| v0.6（PR #6） | 2026-12-13 | 同步决策语义，列出接口差距，保留现行声明 |

@@ -18,6 +18,8 @@
 | D10 表现与声音 | 正常人物动画、局部物理反馈、本地头部隐藏、持枪瞄准、确认交互与本地音频 | 按 A 的挂点及 C 的音频映射接本地交互与提示声，按事件 ID 和请求键去重 |
 | D11 检查与回交 | 独立玩家测试场、可替换模拟服务、运行说明、边界测试与互审 | B 组织验收，E 参与真实服务接入，记录实际结果 |
 
+D 提交输入并按 E 确认显示车速、油量、可追回与丢失。外侧门与货舱隔断门均可进入驾驶室，座旁交互才入座，安全离座留在驾驶室内。S 先刹停，保持按住进入低速倒车。左右后门与斜坡独立交互，破闩不改变斜坡。损坏时门扇限摆，禁止普通关锁和直接复位。货舱内侧可行驶中持续修理（暂定 6 s），修好不自动关门。独立斜坡、损坏与持续修理按 API §4.1 待评审项接入，不自行扩展契约。每人初始 2 发，容量暂定 2 发，不另设世界胶块硬上限。允许随时发射，含行驶中。仅黏附车体（含外壁）与货物，胶块可互连。
+
 平稳行驶时后舱保持 OnFoot，SupportedVehicleId 表示实际承载关系。身体质量、移动和施力参数按灰盒第 5.1 节标定。围绕确认门洞和后斜板，分别试空舱四人、临时三货加三人，以及两人共同搬一件时第三人避让。
 
 行走、奔跑、抓取和搬运由常规角色控制器稳定驱动。D 按实际物理状态接入急刹、碰撞与翻车的短时失衡、摔倒及适度布娃娃反馈，反馈限于对应阶段，恢复后回到常规控制。实现方案与参数随实测确定。
@@ -40,7 +42,7 @@
 
 D 选择鸡、笼体或其笼门。`CargoId` 标识订单货物与默认笼体。用 `ReadParticipants(cargoId)` 按 `TargetEntityId` 计算各实体的抓持数。笼内鸡通过默认笼体操作。对离笼鸡，抓取、持续抓持和松手的 `targetEntityId` 使用 `ChickenEntityId`。回笼调用 `RequestReturnChickenToCage`，提交 `CommandKey`、`CargoId`，以确认的 `ConditionRevision` 填入 `expectedConditionRevision`。用 `ChickenCondition.Pose`、`InCage`、确认抓持与订单状态呈现位置、携带、回笼、交付与丢失。C42 按当次 `CargoGrabbed` 确认播放。[API 第 3 节](../API与联调契约_v0.2.md#3-人物共同抓取与力贡献) · [C 音频触发](C_音乐与音效.md#2-触发与播放生命周期)
 
-笼门开合调用 `RequestSetCageDoor`，提交 `CommandKey`、`CargoId`、目标开合值 `open`，以确认的 `CageDoorRevision` 填入 `expectedCageDoorRevision`。开合与回笼的结果用 `CommandResolved`，拒绝原因用 `ReasonKey`，状态按 `SnapshotChanged` 读取 `ReadCargo` 的确认快照。具体键位、抓回与回笼流程、回笼是否须开门由 B 确认。[API 第 4.1 节](../API与联调契约_v0.2.md#41-车辆门闩与货物状态)
+笼门开合调用 `RequestSetCageDoor`，提交 `CommandKey`、`CargoId`、目标开合值 `open`，以确认的 `CageDoorRevision` 填入 `expectedCageDoorRevision`。开合与回笼的结果用 `CommandResolved`，拒绝原因用 `ReasonKey`，状态按 `SnapshotChanged` 读取 `ReadCargo` 的确认快照。抓回沿用现有抓取，具体键位、回笼流程、回笼是否须开门由 B 确认。[API 第 4.1 节](../API与联调契约_v0.2.md#41-车辆门闩与货物状态)
 
 现有室外交付界面按灰盒第 10.3 节显示缺笼提示，报价取 `ChickenDeliveryChoice.PackagingFeeFen`。`RequestResolveChickenDeliveryChoice` 使用 `CommandKey`、当前 `OrderId`、选择中的 `CargoId`，以 `ChickenDeliveryChoice.Revision` 填入 `expectedChoiceRevision`。「返回取鸡笼」和明确取消传 `deliverWithoutCage=false`，「仍然交付」传 `true`。D 从 `CommandResolved` 读结果或拒绝原因，按 `SnapshotChanged` 刷新选择和终态。重传复用原请求键，重连以确认快照恢复提示或结算。显示 `Settlement.PackagingFeeFen` 为「包装未归还费」，按 `NetPayFen` 显示最终实发。复用现有 UI 确认、拒绝和 `CargoDelivered` 反馈。[灰盒交付判定](../灰盒设计_v0.1.md#103-交付判定) · [API 第 6 节](../API与联调契约_v0.2.md#6-订单路线与结算)
 
@@ -81,3 +83,4 @@ A 静态建模期间，D 可用现有模型、静态导出件或占位几何和�
 | v0.6 | 2026-11-22 | 明确单鸡输入与状态反馈、笼门契约缺口、持枪 HUD 和加油界面，补齐占位开发与玩家侧验收 |
 | v0.6（鸡交互修订） | 2026-11-22 | 接入统一的抓取、回笼和笼门契约，更新确认反馈与独立测试规格 |
 | v0.6（鸡笼交付修订） | 2026-11-22 | 同步按实体计数、室外交付选择、版本反馈及包装费用显示 |
+| v0.6（PR #6） | 2026-12-13 | 同步玩家操作与权威反馈边界 |
