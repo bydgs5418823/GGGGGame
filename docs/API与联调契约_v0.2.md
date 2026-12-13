@@ -159,16 +159,16 @@ event Action<GelStateSnapshot> GelStateChanged;
 
 | 类型 | 必需字段和语义 |
 |---|---|
-| GelFireRequest | Key、GunId、AimOriginWorldM、AimDirectionWorld、TargetEntityId?、HitLocalPointM?、ExpectedGunRevision。可瞄准货物、货舱允许表面或另一胶块，命中字段为玩家侧提示 |
+| GelFireRequest | Key、GunId、AimOriginWorldM、AimDirectionWorld、TargetEntityId?、HitLocalPointM?、ExpectedGunRevision。可瞄准车辆允许面（含外壁）、订单货物允许面或既有胶块，命中字段为玩家侧提示 |
 | GelRecoverRequest | Key、GunId、TargetGelId、ExpectedGunRevision。GunId 为执行回收者的枪 |
 | GelGunSnapshot | GunId、PlayerId、CapacityUnits、StoredUnits、ReservedRecoverUnits、Color、GunRevision。版本对应已确认的库存和容量，预留另随共享状态同步 |
-| GelBlockSnapshot | GelId、FiredByGunId、Color、Pose、ConnectionIds。每块使用当次发射枪颜色、统一尺寸与独立身份 |
+| GelBlockSnapshot | GelId、FiredByGunId、Color、Pose、ConnectionIds。每块使用当次发射枪颜色、基本一致的同类体积尺度与独立身份，外观差异不改变物理能力 |
 | GelConnectionSnapshot | ConnectionId、两个实体 ID、两端局部连接点、有效状态、参数版本。连接两块胶时各块仍保有各自属性 |
 | GelRecoveryProgress | Key、GunId、GelId、Progress01，有持续过程时供进度与重连恢复 |
 | GelStateSnapshot | Stamp、Guns、Blocks、Connections、ActiveRecoveries。一次提交的库存、世界胶块与连接作为同一版本应用 |
 | GelCommandResult | Resolution、GelId?、Gun?、UnitsDelta。成功发射 −1、成功回收 +1、拒绝或取消 0。Gun 为请求者可见的确认库存快照 |
 
-D 读取瞄准、目标提示和当前操作上下文，提交发射或回收意图。E 校验枪归申请人、回合与 GunRevision，重新验证有效目标、视线、距离、库存、容量和连接预算。发射成功一次提交扣 1 单位、创建独立胶块与本次成立的连接。有效发射但未附着的胶块仍可回收。每人初始 2 发，容量暂定 2 发，不另设世界胶块硬上限。允许随时发射，含行驶中。仅黏附车体（含外壁）与货物，胶块可互连。区分发射拒绝与有效发射未附着，接触后按实际连接更新。
+D 读取瞄准、目标提示和当前操作上下文，提交发射或回收意图。E 校验枪归申请人、回合与 GunRevision，重新验证有效目标、视线、距离、库存、容量和连接预算。发射成功一次提交扣 1 单位、创建独立胶块并登记当时已成立的连接。稍后接触建连时再按确认版本发布 GelAttached 与连接变化，不重复扣弹。有效发射但未附着的胶块仍可回收。合法表面、库存与验收按[凝胶系统统一规范](凝胶系统统一规范.md)执行。区分发射拒绝与有效发射未附着，接触后按实际连接更新。
 
 回收在同一步锁定 TargetGelId 并为该枪预留一个位置，开始前要求 StoredUnits + ReservedRecoverUnits < CapacityUnits。任意有资格的玩家都可发起回收。成功时一次提交拆除该块相关连接、移除胶块、释放预留并向回收者的枪加 1 单位，其余有效连接继续生效。再次发射采用当前枪颜色。满枪返回 GelGunFull，目标正被另一请求处理返回 GelBusy，目标已确认回收返回 GelAlreadyRecovered。抢收只成功一次，原成功请求重传取得原确认结果。
 
