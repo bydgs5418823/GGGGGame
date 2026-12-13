@@ -1,0 +1,84 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+PASS inventory conservation initial units=6
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 1, InputTick = 1 }, Code = Accepted, TargetId = 10000, Stamp = StateStamp { RoundEpoch = 1, StateTick = 1, Revision = 1 }, ReasonKey =  }, GelId = 10000, Gun = GelGunSnapshot { GunId = 11, PlayerId = 1, CapacityUnits = 4, StoredUnits = 1, ReservedRecoverUnits = 0, Color = (1, 0.078431375, 0.5764706, 1), GunRevision = 1 }, UnitsDelta = -1 }
+PASS fire confirms real ray hit despite forged hints
+PASS block color identity and attachment
+PASS spring restores real block after impulse
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 3, RequestId = 2, InputTick = 2 }, Code = GelGunFull, TargetId = 10000, Stamp = StateStamp { RoundEpoch = 1, StateTick = 61, Revision = 1 }, ReasonKey =  }, GelId = 10000, Gun = GelGunSnapshot { GunId = 33, PlayerId = 3, CapacityUnits = 2, StoredUnits = 2, ReservedRecoverUnits = 0, Color = (1, 1, 0, 1), GunRevision = 0 }, UnitsDelta = 0 }
+PASS full gun rejects without removing block
+PASS recovery locks target and reserves capacity
+PASS pending replay does not reserve twice
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 4, InputTick = 4 }, Code = GelBusy, TargetId = 10000, Stamp = StateStamp { RoundEpoch = 1, StateTick = 61, Revision = 2 }, ReasonKey =  }, GelId = 10000, Gun = GelGunSnapshot { GunId = 11, PlayerId = 1, CapacityUnits = 4, StoredUnits = 1, ReservedRecoverUnits = 0, Color = (1, 0.078431375, 0.5764706, 1), GunRevision = 1 }, UnitsDelta = 0 }
+PASS simultaneous second player sees busy
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 3, InputTick = 3 }, Code = Accepted, TargetId = 10000, Stamp = StateStamp { RoundEpoch = 1, StateTick = 74, Revision = 3 }, ReasonKey =  }, GelId = 10000, Gun = GelGunSnapshot { GunId = 22, PlayerId = 2, CapacityUnits = 4, StoredUnits = 3, ReservedRecoverUnits = 0, Color = (0, 1, 1, 1), GunRevision = 1 }, UnitsDelta = 1 }
+PASS atomic cross-player recovery clears links and credits once
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 3, InputTick = 3 }, Code = Accepted, TargetId = 10000, Stamp = StateStamp { RoundEpoch = 1, StateTick = 74, Revision = 3 }, ReasonKey =  }, GelId = 10000, Gun = GelGunSnapshot { GunId = 22, PlayerId = 2, CapacityUnits = 4, StoredUnits = 3, ReservedRecoverUnits = 0, Color = (0, 1, 1, 1), GunRevision = 1 }, UnitsDelta = 1 }
+PASS completed replay reuses original receipt
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 3, InputTick = 3 }, Code = Accepted, TargetId = 10000, Stamp = StateStamp { RoundEpoch = 1, StateTick = 74, Revision = 3 }, ReasonKey =  }, GelId = 10000, Gun = GelGunSnapshot { GunId = 22, PlayerId = 2, CapacityUnits = 4, StoredUnits = 3, ReservedRecoverUnits = 0, Color = (0, 1, 1, 1), GunRevision = 1 }, UnitsDelta = 1 }
+PASS completed recovery replay after disconnect preserves receipt
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 5, InputTick = 5 }, Code = GelAlreadyRecovered, TargetId = 10000, Stamp = StateStamp { RoundEpoch = 1, StateTick = 81, Revision = 3 }, ReasonKey =  }, GelId = 10000, Gun = GelGunSnapshot { GunId = 11, PlayerId = 1, CapacityUnits = 4, StoredUnits = 1, ReservedRecoverUnits = 0, Color = (1, 0.078431375, 0.5764706, 1), GunRevision = 1 }, UnitsDelta = 0 }
+PASS later loser sees already recovered
+PASS inventory conservation race units=6
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 6, InputTick = 6 }, Code = Accepted, TargetId = 10002, Stamp = StateStamp { RoundEpoch = 1, StateTick = 81, Revision = 4 }, ReasonKey =  }, GelId = 10002, Gun = GelGunSnapshot { GunId = 11, PlayerId = 1, CapacityUnits = 4, StoredUnits = 0, ReservedRecoverUnits = 0, Color = (1, 0.078431375, 0.5764706, 1), GunRevision = 2 }, UnitsDelta = -1 }
+PASS fire confirms real ray hit despite forged hints
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 7, InputTick = 7 }, Code = Cancelled, TargetId = 10002, Stamp = StateStamp { RoundEpoch = 1, StateTick = 81, Revision = 6 }, ReasonKey =  }, GelId = 10002, Gun = GelGunSnapshot { GunId = 22, PlayerId = 2, CapacityUnits = 4, StoredUnits = 3, ReservedRecoverUnits = 0, Color = (0, 1, 1, 1), GunRevision = 1 }, UnitsDelta = 0 }
+PASS cancel releases lock and reservation only
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 9, InputTick = 9 }, Code = Cancelled, TargetId = 10002, Stamp = StateStamp { RoundEpoch = 1, StateTick = 82, Revision = 8 }, ReasonKey =  }, GelId = 10002, Gun = GelGunSnapshot { GunId = 22, PlayerId = 2, CapacityUnits = 4, StoredUnits = 3, ReservedRecoverUnits = 0, Color = (0, 1, 1, 1), GunRevision = 1 }, UnitsDelta = 0 }
+PASS receiver disconnect releases uncommitted reservation
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 10, InputTick = 10 }, Code = Accepted, TargetId = 10002, Stamp = StateStamp { RoundEpoch = 1, StateTick = 96, Revision = 10 }, ReasonKey =  }, GelId = 10002, Gun = GelGunSnapshot { GunId = 22, PlayerId = 2, CapacityUnits = 4, StoredUnits = 4, ReservedRecoverUnits = 0, Color = (0, 1, 1, 1), GunRevision = 2 }, UnitsDelta = 1 }
+PASS inventory conservation disconnect and recover units=6
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 11, InputTick = 11 }, Code = Accepted, TargetId = 10004, Stamp = StateStamp { RoundEpoch = 1, StateTick = 103, Revision = 11 }, ReasonKey =  }, GelId = 10004, Gun = GelGunSnapshot { GunId = 22, PlayerId = 2, CapacityUnits = 4, StoredUnits = 3, ReservedRecoverUnits = 0, Color = (0, 1, 1, 1), GunRevision = 3 }, UnitsDelta = -1 }
+PASS fire confirms real ray hit despite forged hints
+PASS re-fired block adopts receiving gun color
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 3, RequestId = 12, InputTick = 12 }, Code = Accepted, TargetId = 10006, Stamp = StateStamp { RoundEpoch = 1, StateTick = 103, Revision = 12 }, ReasonKey =  }, GelId = 10006, Gun = GelGunSnapshot { GunId = 33, PlayerId = 3, CapacityUnits = 2, StoredUnits = 1, ReservedRecoverUnits = 0, Color = (1, 1, 0, 1), GunRevision = 1 }, UnitsDelta = -1 }
+PASS fire confirms real ray hit despite forged hints
+PASS gel-to-gel links preserve independent colored blocks
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 13, InputTick = 13 }, Code = Accepted, TargetId = 10006, Stamp = StateStamp { RoundEpoch = 1, StateTick = 116, Revision = 14 }, ReasonKey =  }, GelId = 10006, Gun = GelGunSnapshot { GunId = 11, PlayerId = 1, CapacityUnits = 4, StoredUnits = 1, ReservedRecoverUnits = 0, Color = (1, 0.078431375, 0.5764706, 1), GunRevision = 3 }, UnitsDelta = 1 }
+PASS recovering one block removes only its incident links
+PASS inventory conservation partial dismantle units=6
+PASS broken or delivered target detaches but retains recoverable identity
+PASS out-of-bounds block returns with same identity
+PASS inventory conservation out-of-bounds units=6
+PASS checkpoint restores inventory under new epoch
+PASS inventory conservation retry units=6
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 14, InputTick = 14 }, Code = InvalidRound, TargetId = , Stamp = StateStamp { RoundEpoch = 2, StateTick = 0, Revision = 1 }, ReasonKey =  }, GelId = , Gun = , UnitsDelta = 0 }
+PASS retry rejects old epoch
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 2, PlayerId = 1, RequestId = 15, InputTick = 15 }, Code = Accepted, TargetId = 10008, Stamp = StateStamp { RoundEpoch = 2, StateTick = 0, Revision = 2 }, ReasonKey =  }, GelId = 10008, Gun = GelGunSnapshot { GunId = 11, PlayerId = 1, CapacityUnits = 4, StoredUnits = 1, ReservedRecoverUnits = 0, Color = (1, 0.078431375, 0.5764706, 1), GunRevision = 1 }, UnitsDelta = -1 }
+PASS fire confirms real ray hit despite forged hints
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 2, PlayerId = 1, RequestId = 16, InputTick = 16 }, Code = Accepted, TargetId = 10010, Stamp = StateStamp { RoundEpoch = 2, StateTick = 0, Revision = 3 }, ReasonKey =  }, GelId = 10010, Gun = GelGunSnapshot { GunId = 11, PlayerId = 1, CapacityUnits = 4, StoredUnits = 0, ReservedRecoverUnits = 0, Color = (1, 0.078431375, 0.5764706, 1), GunRevision = 2 }, UnitsDelta = -1 }
+PASS fire confirms real ray hit despite forged hints
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 2, PlayerId = 1, RequestId = 17, InputTick = 17 }, Code = GelGunEmpty, TargetId = , Stamp = StateStamp { RoundEpoch = 2, StateTick = 0, Revision = 3 }, ReasonKey =  }, GelId = , Gun = GelGunSnapshot { GunId = 11, PlayerId = 1, CapacityUnits = 4, StoredUnits = 0, ReservedRecoverUnits = 0, Color = (1, 0.078431375, 0.5764706, 1), GunRevision = 2 }, UnitsDelta = 0 }
+PASS empty gun rejected
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 2, PlayerId = 2, RequestId = 18, InputTick = 18 }, Code = StateChanged, TargetId = , Stamp = StateStamp { RoundEpoch = 2, StateTick = 0, Revision = 3 }, ReasonKey =  }, GelId = , Gun = GelGunSnapshot { GunId = 22, PlayerId = 2, CapacityUnits = 4, StoredUnits = 2, ReservedRecoverUnits = 0, Color = (0, 1, 1, 1), GunRevision = 0 }, UnitsDelta = 0 }
+PASS stale gun version rejected
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 2, PlayerId = 2, RequestId = 19, InputTick = 19 }, Code = NotAuthorized, TargetId = , Stamp = StateStamp { RoundEpoch = 2, StateTick = 0, Revision = 3 }, ReasonKey =  }, GelId = , Gun = , UnitsDelta = 0 }
+PASS wrong gun owner rejected
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 2, PlayerId = 2, RequestId = 20, InputTick = 20 }, Code = GelLimitReached, TargetId = , Stamp = StateStamp { RoundEpoch = 2, StateTick = 0, Revision = 3 }, ReasonKey =  }, GelId = , Gun = GelGunSnapshot { GunId = 22, PlayerId = 2, CapacityUnits = 4, StoredUnits = 2, ReservedRecoverUnits = 0, Color = (0, 1, 1, 1), GunRevision = 0 }, UnitsDelta = 0 }
+PASS finite world budget rejected without debit
+PASS inventory conservation rejections units=6
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 2, PlayerId = 2, RequestId = 21, InputTick = 21 }, Code = GelLimitReached, TargetId = , Stamp = StateStamp { RoundEpoch = 2, StateTick = 0, Revision = 3 }, ReasonKey =  }, GelId = , Gun = GelGunSnapshot { GunId = 22, PlayerId = 2, CapacityUnits = 4, StoredUnits = 2, ReservedRecoverUnits = 0, Color = (0, 1, 1, 1), GunRevision = 0 }, UnitsDelta = 0 }
+PASS connection budget rejects atomically
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 3, PlayerId = 1, RequestId = 22, InputTick = 22 }, Code = Accepted, TargetId = 10011, Stamp = StateStamp { RoundEpoch = 3, StateTick = 0, Revision = 2 }, ReasonKey =  }, GelId = 10011, Gun = GelGunSnapshot { GunId = 11, PlayerId = 1, CapacityUnits = 4, StoredUnits = 1, ReservedRecoverUnits = 0, Color = (1, 0.078431375, 0.5764706, 1), GunRevision = 1 }, UnitsDelta = -1 }
+PASS fire confirms real ray hit despite forged hints
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 3, PlayerId = 2, RequestId = 24, InputTick = 24 }, Code = Accepted, TargetId = 10013, Stamp = StateStamp { RoundEpoch = 3, StateTick = 0, Revision = 4 }, ReasonKey =  }, GelId = 10013, Gun = GelGunSnapshot { GunId = 22, PlayerId = 2, CapacityUnits = 4, StoredUnits = 1, ReservedRecoverUnits = 1, Color = (0, 1, 1, 1), GunRevision = 1 }, UnitsDelta = -1 }
+PASS fire confirms real ray hit despite forged hints
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 3, PlayerId = 2, RequestId = 23, InputTick = 23 }, Code = Accepted, TargetId = 10011, Stamp = StateStamp { RoundEpoch = 3, StateTick = 13, Revision = 5 }, ReasonKey =  }, GelId = 10011, Gun = GelGunSnapshot { GunId = 22, PlayerId = 2, CapacityUnits = 4, StoredUnits = 2, ReservedRecoverUnits = 0, Color = (0, 1, 1, 1), GunRevision = 2 }, UnitsDelta = 1 }
+PASS fire during reserved recovery preserves final inventory
+PASS inventory conservation fire-recover concurrency units=6
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 4, PlayerId = 1, RequestId = 25, InputTick = 25 }, Code = Accepted, TargetId = 10014, Stamp = StateStamp { RoundEpoch = 4, StateTick = 0, Revision = 2 }, ReasonKey =  }, GelId = 10014, Gun = GelGunSnapshot { GunId = 11, PlayerId = 1, CapacityUnits = 4, StoredUnits = 1, ReservedRecoverUnits = 0, Color = (1, 0.078431375, 0.5764706, 1), GunRevision = 1 }, UnitsDelta = -1 }
+PASS fire confirms real ray hit despite forged hints
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 4, PlayerId = 2, RequestId = 26, InputTick = 26 }, Code = Cancelled, TargetId = 10014, Stamp = StateStamp { RoundEpoch = 4, StateTick = 0, Revision = 4 }, ReasonKey =  }, GelId = 10014, Gun = GelGunSnapshot { GunId = 22, PlayerId = 2, CapacityUnits = 4, StoredUnits = 2, ReservedRecoverUnits = 0, Color = (0, 1, 1, 1), GunRevision = 0 }, UnitsDelta = 0 }
+PASS nonempty checkpoint restores block links and stock and cancels pending recovery
+PASS inventory conservation nonempty retry units=6
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 6, PlayerId = 1, RequestId = 27, InputTick = 27 }, Code = Accepted, TargetId = 10016, Stamp = StateStamp { RoundEpoch = 6, StateTick = 60, Revision = 2 }, ReasonKey =  }, GelId = 10016, Gun = GelGunSnapshot { GunId = 11, PlayerId = 1, CapacityUnits = 4, StoredUnits = 1, ReservedRecoverUnits = 0, Color = (1, 0.078431375, 0.5764706, 1), GunRevision = 1 }, UnitsDelta = -1 }
+PASS fire confirms real ray hit despite forged hints
+PASS one gel physically bridges cargo and allowed deck
+GEL GelCommandResult { Resolution = CommandResolution { Key = CommandKey { RoundEpoch = 6, PlayerId = 2, RequestId = 28, InputTick = 28 }, Code = Accepted, TargetId = 10016, Stamp = StateStamp { RoundEpoch = 6, StateTick = 133, Revision = 4 }, ReasonKey =  }, GelId = 10016, Gun = GelGunSnapshot { GunId = 22, PlayerId = 2, CapacityUnits = 4, StoredUnits = 3, ReservedRecoverUnits = 0, Color = (0, 1, 1, 1), GunRevision = 1 }, UnitsDelta = 1 }
+PHYSICS fixed_displacement=0.26627308 free_displacement=0.4271747
+PASS elastic fixing restrains real cargo more than free cargo
+PASS inventory conservation cargo fixation units=6
+PASS event identities are unique per epoch
+PASS E02 cargo snapshot exposes actual gel connection IDs
+PASS actual E02 tank break clears gel links while retaining recoverable block
+E03_OK config=e03-seed-v1 simulated_players=1,2,3

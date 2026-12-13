@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+DRIVING_ROLLOVER up=0.7678554 position=(0.17214322, 0.8560009, -36.51843) velocity=(-5.035527E-07, 5.0570196E-07, 1.0367401E-07)
+ERROR: System.InvalidOperationException: driving with high offset load did not overturn on the test road
+   at DeliveryGame.RecoveryTests.DrivingRolloverTest._Ready() in F:\party game\GGGGGame-E09-regression\who-sent-this-guy\tests\cargo_transport\DrivingRolloverTest.cs:line 44
+   at: void DeliveryGame.RecoveryTests.DrivingRolloverTest+<_Ready>d__5.MoveNext() (res://tests/cargo_transport/DrivingRolloverTest.cs:44)
+   C# backtrace (most recent call first):
+       [0] void Godot.GD.PushError(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:366)
+       [1] void DeliveryGame.RecoveryTests.DrivingRolloverTest+<_Ready>d__5.MoveNext() (F:\party game\GGGGGame-E09-regression\who-sent-this-guy\tests\cargo_transport\DrivingRolloverTest.cs:44)
+       [2] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [3] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [4] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [5] void System.Threading.Tasks.Task.RunContinuations(object)
+       [6] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
+       [7] void DeliveryGame.RecoveryTests.DrivingRolloverTest+<Frames>d__4.MoveNext() (F:\party game\GGGGGame-E09-regression\who-sent-this-guy\tests\cargo_transport\DrivingRolloverTest.cs:15)
+       [8] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [9] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [10] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)

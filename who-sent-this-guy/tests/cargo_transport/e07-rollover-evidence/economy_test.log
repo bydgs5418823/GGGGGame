@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+PASS initial fuel=35 L wallet=50000 fen
+PASS engine off consumes zero
+PASS idle fuel used=0.0030000000000000060
+PASS driving fuel used=0.0512166666666667691
+PASS expired driver input stops engine
+PASS refuel pending
+PASS expected=StateChanged result=CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 424, InputTick = 424 }, Code = StateChanged, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 629, Revision = 1 }, ReasonKey = StateChanged }
+PASS expected=Accepted result=CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 423, InputTick = 423 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 750, Revision = 2 }, ReasonKey =  }
+PASS atomic receipt TransactionReceipt { TransactionId = 1, Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 423, InputTick = 423 }, OrderId = , StationId = S, VehicleId = 100, AddedLiters = 5, CostFen = 2500, WalletBeforeFen = 50000, WalletAfterFen = 47500, FuelBeforeLiters = 34.9277166666666665221, FuelAfterLiters = 39.9277166666666665221, Stamp = StateStamp { RoundEpoch = 1, StateTick = 750, Revision = 2 } }
+PASS expected=Accepted result=CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 423, InputTick = 423 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 750, Revision = 2 }, ReasonKey =  }
+PASS replay credited once
+PASS expected=StateChanged result=CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 425, InputTick = 425 }, Code = StateChanged, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 759, Revision = 2 }, ReasonKey = StateChanged }
+PASS expected=Cancelled result=CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 426, InputTick = 426 }, Code = Cancelled, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 760, Revision = 4 }, ReasonKey = InvalidActor }
+PASS disconnect cancels without payment
+PASS expected=Accepted result=CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 427, InputTick = 427 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 786, Revision = 6 }, ReasonKey =  }
+PASS partial filling stops at tank capacity
+PASS expected=FuelTankFull result=CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 428, InputTick = 428 }, Code = FuelTankFull, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 791, Revision = 6 }, ReasonKey = FuelTankFull }
+PASS expected=Accepted result=CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 429, InputTick = 429 }, Code = Accepted, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 13, Revision = 2 }, ReasonKey =  }
+PASS insufficient wallet permits affordable partial fill
+PASS expected=InsufficientFunds result=CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 430, InputTick = 430 }, Code = InsufficientFunds, TargetId = 100, Stamp = StateStamp { RoundEpoch = 1, StateTick = 20, Revision = 2 }, ReasonKey = InsufficientFunds }
+PASS settlement credits once
+PASS retry restores starting fuel and wallet
+PASS expected=InvalidRound result=CommandResolution { Key = CommandKey { RoundEpoch = 1, PlayerId = 1, RequestId = 431, InputTick = 431 }, Code = InvalidRound, TargetId = 100, Stamp = StateStamp { RoundEpoch = 2, StateTick = 0, Revision = 0 }, ReasonKey = InvalidRound }
+E05_OK fuel-wallet-refuel

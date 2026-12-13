@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+PASS upright vehicle cannot recover
+PASS physical impulse produces rollover
+PASS overturned car settled
+PASS single player rights empty car
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+   at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:123)
+PASS recovered car remains upright
+E07_EMPTY_OK
