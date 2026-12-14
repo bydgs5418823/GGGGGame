@@ -1,0 +1,70 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+Grab CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 1, InputTick = 0 } cargo=101 entity=101 local=(0, 0, 0) accepted=True
+Grab CommandKey { RoundEpoch = 1, PlayerId = 3, RequestId = 1, InputTick = 0 } cargo=101 entity=102 local=(0, 0, 0) accepted=True
+Start Normal, round 1
+PASS PersonD standing capsule 1.20 x 0.80 m and eye 1.02 m
+Grab CommandKey { RoundEpoch = 2, PlayerId = 2, RequestId = 1, InputTick = 0 } cargo=101 entity=101 local=(0, 0, 0) accepted=True
+Grab CommandKey { RoundEpoch = 2, PlayerId = 3, RequestId = 1, InputTick = 0 } cargo=101 entity=102 local=(0, 0, 0) accepted=True
+GelFireRequest { Key = CommandKey { RoundEpoch = 2, PlayerId = 1, RequestId = 1, InputTick = 8 }, GunId = 11, AimOriginWorldM = (0, 1.0202639, 2.8), AimDirectionWorld = (0.09255251, -0.15625869, -0.98337036), TargetEntityId = 101, HitLocalPointM = (0.2729412, 0.07945058, 0.49999988), ExpectedGunRevision = 1 }
+Confirmed CommandKey { RoundEpoch = 2, PlayerId = 1, RequestId = 1, InputTick = 8 } code=Accepted gel=702 gun=11 rev=2 stock=1/3 delta=-1
+PASS fire creates a block and spends one unit only
+PASS player walks away while cage stays and confirmed stock reads 1/3
+Grab CommandKey { RoundEpoch = 2, PlayerId = 1, RequestId = 2, InputTick = 32 } cargo=101 entity=102 local=(-0.17154753, 0.058163553, 0.21999979) accepted=True
+PASS loose hen has its own grab target
+Release CommandKey { RoundEpoch = 2, PlayerId = 1, RequestId = 3, InputTick = 32 } cargo=101 entity=102
+PASS grab, local release and tool switch preserve the gel and both peers
+GelFireRequest { Key = CommandKey { RoundEpoch = 2, PlayerId = 1, RequestId = 4, InputTick = 32 }, GunId = 11, AimOriginWorldM = (-1.1333336, 1.0202639, 2.8), AimDirectionWorld = (0.6019712, -0.20409964, -0.7719935), TargetEntityId = 102, HitLocalPointM = (-0.17154753, 0.058163553, 0.21999979), ExpectedGunRevision = 2 }
+Confirmed CommandKey { RoundEpoch = 2, PlayerId = 1, RequestId = 4, InputTick = 32 } code=Accepted gel=703 gun=11 rev=3 stock=0/3 delta=-1
+PASS second shot leaves both independent blocks
+GelFireRequest { Key = CommandKey { RoundEpoch = 2, PlayerId = 1, RequestId = 5, InputTick = 32 }, GunId = 11, AimOriginWorldM = (-1.1333336, 1.0202639, 2.8), AimDirectionWorld = (0.6019712, -0.20409964, -0.7719935), TargetEntityId = 102, HitLocalPointM = (-0.17154753, 0.058163553, 0.21999979), ExpectedGunRevision = 3 }
+Confirmed CommandKey { RoundEpoch = 2, PlayerId = 1, RequestId = 5, InputTick = 32 } code=GelGunEmpty gel= gun=11 rev=3 stock=0/3 delta=0
+PASS empty gun refuses fire
+PASS HUD shows confirmed empty rejection
+GelRecoverRequest { Key = CommandKey { RoundEpoch = 2, PlayerId = 1, RequestId = 6, InputTick = 36 }, GunId = 11, TargetGelId = 702, ExpectedGunRevision = 3 }
+Confirmed CommandKey { RoundEpoch = 2, PlayerId = 1, RequestId = 6, InputTick = 36 } code=Accepted gel=702 gun=11 rev=4 stock=1/3 delta=1
+PASS targeted recovery removes only its block and link
+Grab CommandKey { RoundEpoch = 3, PlayerId = 2, RequestId = 1, InputTick = 0 } cargo=101 entity=101 local=(0, 0, 0) accepted=True
+Grab CommandKey { RoundEpoch = 3, PlayerId = 3, RequestId = 1, InputTick = 0 } cargo=101 entity=102 local=(0, 0, 0) accepted=True
+Start FullGun, round 3
+GelRecoverRequest { Key = CommandKey { RoundEpoch = 3, PlayerId = 1, RequestId = 1, InputTick = 42 }, GunId = 11, TargetGelId = 701, ExpectedGunRevision = 1 }
+Confirmed CommandKey { RoundEpoch = 3, PlayerId = 1, RequestId = 1, InputTick = 42 } code=GelGunFull gel=701 gun=11 rev=1 stock=3/3 delta=0
+PASS full gun preserves foreign block and connection
+GelFireRequest { Key = CommandKey { RoundEpoch = 3, PlayerId = 1, RequestId = 2, InputTick = 42 }, GunId = 11, AimOriginWorldM = (0, 1.0204687, 2.8), AimDirectionWorld = (0.115411855, -0.15594126, -0.9810008), TargetEntityId = 101, HitLocalPointM = (0.34117645, 0.07948068, 0.49999988), ExpectedGunRevision = 1 }
+Confirmed CommandKey { RoundEpoch = 3, PlayerId = 1, RequestId = 2, InputTick = 42 } code=Accepted gel=702 gun=11 rev=2 stock=2/3 delta=-1
+GelRecoverRequest { Key = CommandKey { RoundEpoch = 3, PlayerId = 1, RequestId = 3, InputTick = 42 }, GunId = 11, TargetGelId = 701, ExpectedGunRevision = 2 }
+Confirmed CommandKey { RoundEpoch = 3, PlayerId = 1, RequestId = 3, InputTick = 42 } code=Accepted gel=701 gun=11 rev=3 stock=3/3 delta=1
+PASS foreign block refunds the recovering gun
+GelRecoverRequest { Key = CommandKey { RoundEpoch = 3, PlayerId = 1, RequestId = 4, InputTick = 46 }, GunId = 11, TargetGelId = 702, ExpectedGunRevision = 3 }
+Confirmed CommandKey { RoundEpoch = 3, PlayerId = 1, RequestId = 4, InputTick = 46 } code=GelGunFull gel=702 gun=11 rev=3 stock=3/3 delta=0
+PASS full gun also preserves own block and connection
+Grab CommandKey { RoundEpoch = 4, PlayerId = 2, RequestId = 1, InputTick = 0 } cargo=101 entity=101 local=(0, 0, 0) accepted=True
+Grab CommandKey { RoundEpoch = 4, PlayerId = 3, RequestId = 1, InputTick = 0 } cargo=101 entity=102 local=(0, 0, 0) accepted=True
+Start Contested, round 4
+GelRecoverRequest { Key = CommandKey { RoundEpoch = 4, PlayerId = 1, RequestId = 1, InputTick = 52 }, GunId = 11, TargetGelId = 701, ExpectedGunRevision = 1 }
+Confirmed CommandKey { RoundEpoch = 4, PlayerId = 1, RequestId = 1, InputTick = 52 } code=GelAlreadyRecovered gel=701 gun=11 rev=1 stock=2/3 delta=0
+PASS scripted rival wins with no local refund
+Grab CommandKey { RoundEpoch = 4, PlayerId = 2, RequestId = 1, InputTick = 0 } cargo=101 entity=101 local=(0, 0, 0) accepted=True
+Grab CommandKey { RoundEpoch = 4, PlayerId = 3, RequestId = 1, InputTick = 0 } cargo=101 entity=102 local=(0, 0, 0) accepted=True
+GelFireRequest { Key = CommandKey { RoundEpoch = 4, PlayerId = 1, RequestId = 1, InputTick = 52 }, GunId = 11, AimOriginWorldM = (0, 1.0204687, 2.8), AimDirectionWorld = (-0.14657736, -0.15372078, -0.9771822), TargetEntityId = 101, HitLocalPointM = (0, 0, 0), ExpectedGunRevision = 1 }
+Confirmed CommandKey { RoundEpoch = 4, PlayerId = 1, RequestId = 1, InputTick = 52 } code=Accepted gel=702 gun=11 rev=2 stock=0/5 delta=-1
+GelFireRequest { Key = CommandKey { RoundEpoch = 4, PlayerId = 1, RequestId = 1, InputTick = 52 }, GunId = 11, AimOriginWorldM = (0, 1.0204687, 2.8), AimDirectionWorld = (-0.14657736, -0.15372078, -0.9771822), TargetEntityId = 101, HitLocalPointM = (0, 0, 0), ExpectedGunRevision = 1 }
+PASS same fire key returns original result without spawning twice
+GelRecoverRequest { Key = CommandKey { RoundEpoch = 4, PlayerId = 1, RequestId = 2, InputTick = 52 }, GunId = 11, TargetGelId = 702, ExpectedGunRevision = 2 }
+Confirmed CommandKey { RoundEpoch = 4, PlayerId = 1, RequestId = 2, InputTick = 52 } code=Accepted gel=702 gun=11 rev=3 stock=1/5 delta=1
+GelRecoverRequest { Key = CommandKey { RoundEpoch = 4, PlayerId = 1, RequestId = 2, InputTick = 52 }, GunId = 11, TargetGelId = 702, ExpectedGunRevision = 2 }
+PASS same recovery key gives exactly one refund
+PASS wait for first local gun snapshot
+PASS snapshot renders unattached block with arbitrary ID
+PASS actual hit ID and local point forwarded even on gel
+Grab CommandKey { RoundEpoch = 4, PlayerId = 9, RequestId = 102, InputTick = 0 } cargo=101 entity=101 local=(0.27294117, 0.07948068, 0.49999964) accepted=True
+PASS early result waits for matching world snapshot
+PASS late shot confirmation keeps normal grip and both reported links
+PASS remote disappearance has no release side effect
+Release CommandKey { RoundEpoch = 4, PlayerId = 9, RequestId = 104, InputTick = 0 } cargo=101 entity=101
+PASS substitute rejection surfaces its reason and preserves the block
+PASS recover uses selected gel and confirmed revision
+PASS duplicate and older confirmations cannot roll back stock, world or feedback
+PASS injected request trace: Fire, Grab, MoveGrip, Release, Recover, Recover
+PASS substitute HUD renders latest absolute stock, links and feedback together
+GEL P1 PASS

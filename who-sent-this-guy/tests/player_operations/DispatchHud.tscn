@@ -1,0 +1,257 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/player_operations/PlayerViewSettings.cs" id="view_settings"]
+
+[sub_resource type="SystemFont" id="font"]
+font_names = PackedStringArray("Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", "Noto Sans")
+
+[sub_resource type="Theme" id="theme"]
+default_font = SubResource("font")
+default_font_size = 18
+
+[sub_resource type="StyleBoxFlat" id="Surface"]
+bg_color = Color(0.055, 0.106, 0.12, 0.93)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0.03, 0.06, 0.07, 0.18)
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="Paper"]
+bg_color = Color(0.96, 0.92, 0.81, 0.97)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0.03, 0.06, 0.07, 0.18)
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
+
+[node name="Hud" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = SubResource("theme")
+
+[node name="Station" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 24
+offset_top = 20
+offset_right = 420
+offset_bottom = 101
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="Title" type="Label" parent="Station"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 16
+offset_top = 5
+offset_right = 390
+offset_bottom = 42
+text = "静态货物占位，抓放只验证请求与反馈"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.99, 0.96, 0.86, 1)
+vertical_alignment = 1
+
+[node name="Mode" type="Label" parent="Station"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 16
+offset_top = 44
+offset_right = 268
+offset_bottom = 69
+text = ""
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.58, 0.87, 0.79, 1)
+vertical_alignment = 1
+
+[node name="Team" type="Panel" parent="."]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -247
+offset_top = 20
+offset_right = -24
+offset_bottom = 99
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Paper")
+
+[node name="Header" type="Label" parent="Team"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 15
+offset_top = 4
+offset_right = 205
+offset_bottom = 32
+text = "协同抓持"
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.07, 0.17, 0.18, 1)
+vertical_alignment = 1
+
+[node name="Grips" type="Label" parent="Team"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 15
+offset_top = 31
+offset_right = 217
+offset_bottom = 74
+text = ""
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.07, 0.17, 0.18, 1)
+vertical_alignment = 1
+
+[node name="Tool" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 24
+offset_top = -144
+offset_right = 349
+offset_bottom = -64
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="Inventory" type="Label" parent="Tool"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 15
+offset_top = 5
+offset_right = 312
+offset_bottom = 39
+text = ""
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.99, 0.96, 0.86, 1)
+vertical_alignment = 1
+
+[node name="Result" type="Label" parent="Tool"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 15
+offset_top = 41
+offset_right = 313
+offset_bottom = 71
+text = ""
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.74, 0.34, 1)
+vertical_alignment = 1
+
+[node name="Keys" type="Panel" parent="."]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 24
+offset_top = -56
+offset_right = 1014
+offset_bottom = -19
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="Hints" type="Label" parent="Keys"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 0
+anchor_bottom = 0
+offset_left = 12
+offset_top = 0
+offset_right = 979
+offset_bottom = 37
+text = "鼠标 环顾   Esc 设置   WASD 移动   Shift 冲刺   空格 跳跃   V 镜头   E 抓放   Q 切枪   F 发射   R 回收   1–4 场景"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.99, 0.96, 0.86, 1)
+vertical_alignment = 1
+
+[node name="Aim" type="Label" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -12
+offset_top = -14
+offset_right = 12
+offset_bottom = 14
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+
+[node name="ViewSettings" type="Panel" parent="."]
+script = ExtResource("view_settings")
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -390
+offset_right = -24
+offset_top = -115
+offset_bottom = 115
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="Options" type="VBoxContainer" parent="ViewSettings"]
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 20
+offset_top = 14
+offset_right = -20
+offset_bottom = -14
+theme_override_constants/separation = 7
+
+[node name="Title" type="Label" parent="ViewSettings/Options"]
+text = "视角设置"
+theme_override_font_sizes/font_size = 23
+
+[node name="SensitivityRow" type="HBoxContainer" parent="ViewSettings/Options"]
+
+[node name="Caption" type="Label" parent="ViewSettings/Options/SensitivityRow"]
+text = "鼠标灵敏度"
+size_flags_horizontal = 3
+
+[node name="Value" type="Label" parent="ViewSettings/Options/SensitivityRow"]
+text = "1.00×"
+
+[node name="Sensitivity" type="HSlider" parent="ViewSettings/Options"]
+custom_minimum_size = Vector2(0, 25)
+min_value = 0.25
+max_value = 2.5
+step = 0.05
+value = 1.0
+
+[node name="Performance" type="CheckButton" parent="ViewSettings/Options"]
+text = "流畅画面"
+
+[node name="Buttons" type="HBoxContainer" parent="ViewSettings/Options"]
+theme_override_constants/separation = 10
+
+[node name="DefaultSensitivity" type="Button" parent="ViewSettings/Options/Buttons"]
+text = "默认灵敏度"
+size_flags_horizontal = 3
+
+[node name="Resume" type="Button" parent="ViewSettings/Options/Buttons"]
+text = "返回游戏"
+size_flags_horizontal = 3
+
+[node name="SaveDelay" type="Timer" parent="ViewSettings"]
+wait_time = 0.4
+one_shot = true

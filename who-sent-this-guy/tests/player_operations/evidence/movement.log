@@ -1,0 +1,31 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+Grab CommandKey { RoundEpoch = 1, PlayerId = 2, RequestId = 1, InputTick = 0 } cargo=101 entity=101 local=(0, 0, 0) accepted=True
+Grab CommandKey { RoundEpoch = 1, PlayerId = 3, RequestId = 1, InputTick = 0 } cargo=101 entity=102 local=(0, 0, 0) accepted=True
+Start Normal, round 1
+PASS gradual start
+PASS walking speed
+PASS diagonal sprint capped at 6 m/s
+PASS running jump takes off
+PASS airborne momentum
+PASS second airborne press cannot restart jump
+PASS normal jump and landing (0.85 m)
+PASS ground braking
+Grab CommandKey { RoundEpoch = 2, PlayerId = 2, RequestId = 1, InputTick = 0 } cargo=101 entity=101 local=(0, 0, 0) accepted=True
+Grab CommandKey { RoundEpoch = 2, PlayerId = 3, RequestId = 1, InputTick = 0 } cargo=101 entity=102 local=(0, 0, 0) accepted=True
+Start Normal, round 2
+Grab CommandKey { RoundEpoch = 2, PlayerId = 1, RequestId = 1, InputTick = 150 } cargo=101 entity=101 local=(0.32411766, 0.07948068, 0.49999988) accepted=True
+PASS cargo grabbed before jump
+PASS low jump keeps light cargo (0.42 m)
+PASS carrying speed cap
+Grab CommandKey { RoundEpoch = 3, PlayerId = 2, RequestId = 1, InputTick = 0 } cargo=101 entity=101 local=(0, 0, 0) accepted=True
+Grab CommandKey { RoundEpoch = 3, PlayerId = 3, RequestId = 1, InputTick = 0 } cargo=101 entity=102 local=(0, 0, 0) accepted=True
+Start HeavyCargo, round 3
+Grab CommandKey { RoundEpoch = 3, PlayerId = 1, RequestId = 1, InputTick = 230 } cargo=101 entity=101 local=(0.32411766, 0.07948068, 0.49999988) accepted=True
+PASS cargo grabbed before jump
+Release CommandKey { RoundEpoch = 3, PlayerId = 1, RequestId = 2, InputTick = 231 } cargo=101 entity=101
+PASS heavy jump releases local grip only
+PASS heavy cargo released before full jump
+PASS pre-landing press triggers one buffered jump
+PASS low ceiling blocks ascent
+MOVEMENT PASS
